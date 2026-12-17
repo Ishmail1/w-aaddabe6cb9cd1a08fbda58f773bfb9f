@@ -2,8 +2,6 @@
 """Marketing-showcase pages for the BMT preview. Called from build.py."""
 import glob, re
 
-CAROLYN_K = "jFmcvxWeu5iYyFmbpdWYuBkY1NXauV2cz12b2Vmcz5CdlNGa"
-
 NAV = [
     ("/", "Home"),
     ("/room-builder/", "Room Builder", True),
@@ -92,6 +90,7 @@ def build(g):
     pic, jsonld, crumbs = g["pic"], g["jsonld"], g["crumbs"]
     WEBSITE, GA_ID, SOCIAL = g["WEBSITE"], g["GA_ID"], g["SOCIAL"]
     ALT, QUOTES = g["ALT"], g["QUOTES"]
+    EK = g["EK"]  # encoded generic business email (email@), never written in plain text
     URL = g["URL"]
     html_esc = g["html"].escape
 
@@ -164,7 +163,7 @@ addEventListener("load",function(){{var s=document.createElement("script");s.asy
 <div class="need-human">
 <button type="button" class="need-human-btn" aria-expanded="false" aria-controls="need-human-panel">Need a human?</button>
 <div class="need-human-panel" id="need-human-panel" hidden>
-<p>Contact <a class="eml" href="/contact/" data-k="{CAROLYN_K}">Email us via the contact form</a></p>
+<p>Contact <a class="eml" href="/contact/" data-k="{EK}">Email us via the contact form</a></p>
 </div></div>
 <div class="fgrid">
 <div class="brand-foot">{pic("/assets/mkt/logo-white.png","BMT","120px",widths=(360,520))}<p>Workplace technology partner. Connectivity, IT, audio visual and meeting spaces for businesses across London</p>{SOCIAL}</div>
